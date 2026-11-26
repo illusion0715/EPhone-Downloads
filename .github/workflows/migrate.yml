@@ -1,5 +1,8 @@
 name: Archive public EPhone installers
 on:
+  push:
+    branches: [main]
+    paths: [packages.json]
   workflow_dispatch:
     inputs:
       mode:
@@ -21,4 +24,4 @@ jobs:
       - run: python3 migrate.py
         env:
           GH_TOKEN: ${{ github.token }}
-          MODE: ${{ inputs.mode }}
+          MODE: ${{ inputs.mode || 'bulk' }}
